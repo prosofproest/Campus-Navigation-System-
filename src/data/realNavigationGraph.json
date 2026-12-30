@@ -1,0 +1,153 @@
+{
+  "isDemoData": false,
+  "nodes": [
+    {
+      "id": "real-node-nh169-entry",
+      "label": "Campus Gate Walkway",
+      "type": "building_entry",
+      "environment": "outdoor",
+      "lat": 13.02367,
+      "lng": 74.96671,
+      "accessible": false,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    },
+    {
+      "id": "real-node-atm",
+      "label": "Canara Bank ATM Walkway",
+      "type": "outdoor_path",
+      "environment": "outdoor",
+      "lat": 13.02371,
+      "lng": 74.96679,
+      "accessible": false,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    },
+    {
+      "id": "real-node-lib-mba",
+      "label": "AIET Library & MBA Entrance",
+      "type": "building_entry",
+      "environment": "outdoor",
+      "buildingId": "osm-aiet-lib-mba",
+      "lat": 13.02371,
+      "lng": 74.96706,
+      "accessible": false,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    },
+    {
+      "id": "real-node-courtyard",
+      "label": "Central Courtyard Walkway",
+      "type": "outdoor_path",
+      "environment": "outdoor",
+      "lat": 13.0237,
+      "lng": 74.96734,
+      "accessible": false,
+      "verificationStatus": "pending_verification",
+      "isDemoData": false
+    },
+    {
+      "id": "real-node-main-block",
+      "label": "AIET Main Block West Entrance",
+      "type": "building_entry",
+      "environment": "outdoor",
+      "buildingId": "osm-aiet-main-block",
+      "lat": 13.02356,
+      "lng": 74.96744,
+      "accessible": false,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    },
+    {
+      "id": "real-node-north-path",
+      "label": "North Campus Walkway",
+      "type": "outdoor_path",
+      "environment": "outdoor",
+      "lat": 13.02406,
+      "lng": 74.96742,
+      "accessible": false,
+      "verificationStatus": "pending_verification",
+      "isDemoData": false
+    },
+    {
+      "id": "real-node-block-2",
+      "label": "AIET Block 2 South-West Entrance",
+      "type": "building_entry",
+      "environment": "outdoor",
+      "buildingId": "osm-aiet-block-2",
+      "lat": 13.02415,
+      "lng": 74.96768,
+      "accessible": false,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "real-e1",
+      "from": "real-node-nh169-entry",
+      "to": "real-node-atm",
+      "distanceMeters": 10,
+      "accessible": false,
+      "kind": "walkway",
+      "bidirectional": true,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    },
+    {
+      "id": "real-e2",
+      "from": "real-node-atm",
+      "to": "real-node-lib-mba",
+      "distanceMeters": 29,
+      "accessible": false,
+      "kind": "walkway",
+      "bidirectional": true,
+      "verificationStatus": "osm_sourced",
+      "isDemoData": false
+    },
+    {
+      "id": "real-e3",
+      "from": "real-node-lib-mba",
+      "to": "real-node-courtyard",
+      "distanceMeters": 30,
+      "accessible": false,
+      "kind": "walkway",
+      "bidirectional": true,
+      "verificationStatus": "pending_verification",
+      "isDemoData": false
+    },
+    {
+      "id": "real-e4",
+      "from": "real-node-courtyard",
+      "to": "real-node-main-block",
+      "distanceMeters": 19,
+      "accessible": false,
+      "kind": "walkway",
+      "bidirectional": true,
+      "verificationStatus": "pending_verification",
+      "isDemoData": false
+    },
+    {
+      "id": "real-e5",
+      "from": "real-node-courtyard",
+      "to": "real-node-north-path",
+      "distanceMeters": 41,
+      "accessible": false,
+      "kind": "walkway",
+      "bidirectional": true,
+      "verificationStatus": "pending_verification",
+      "isDemoData": false
+    },
+    {
+      "id": "real-e6",
+      "from": "real-node-north-path",
+      "to": "real-node-block-2",
+      "distanceMeters": 30,
+      "accessible": false,
+      "kind": "walkway",
+      "bidirectional": true,
+      "verificationStatus": "pending_verification",
+      "isDemoData": false
+    }
+  ]
+}

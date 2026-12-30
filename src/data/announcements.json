@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ann-demo-1",
+    "title": "Jury Demo Day: Visitor Parking & Gate Check-In",
+    "summary": "All visiting judges and guests can check in at the Main Gate kiosk for instant QR campus navigation (Demo Notice).",
+    "category": "event",
+    "priority": "urgent",
+    "publishedAt": "Dec 29, 2026",
+    "publishDateISO": "2026-12-28T00:00:00+05:30",
+    "expireDateISO": "2027-01-15T23:59:00+05:30",
+    "buildingId": "bldg-main-gate",
+    "isDemoData": true
+  },
+  {
+    "id": "ann-demo-2",
+    "title": "Central Library Extended Study Hours",
+    "summary": "The Quiet Reading Hall and Digital Knowledge Center remain open until 08:30 PM on weekdays (Demo Notice).",
+    "category": "academic",
+    "priority": "important",
+    "publishedAt": "Dec 29, 2026",
+    "publishDateISO": "2026-12-28T00:00:00+05:30",
+    "expireDateISO": "2027-01-30T23:59:00+05:30",
+    "buildingId": "bldg-library",
+    "isDemoData": true
+  },
+  {
+    "id": "ann-demo-closure",
+    "title": "Temporary Closure: South Promenade Walkway",
+    "summary": "Landscaping work near South Campus Promenade. Navigation automatically routes via alternative campus paths when active (Demo Notice).",
+    "category": "closure",
+    "priority": "urgent",
+    "publishedAt": "Dec 29, 2026",
+    "publishDateISO": "2026-12-29T00:00:00+05:30",
+    "expireDateISO": "2027-01-05T23:59:00+05:30",
+    "buildingId": "bldg-admin",
+    "closureEdgeIds": [],
+    "isDemoData": true
+  },
+  {
+    "id": "ann-demo-3",
+    "title": "Accessible Elevator Active in CSE Block",
+    "summary": "The east-wing lift connecting Ground and First Floor labs is operational. Enable Wheelchair-Accessible Route in Navigation (Demo Notice).",
+    "category": "general",
+    "priority": "general",
+    "publishedAt": "Dec 28, 2026",
+    "publishDateISO": "2026-12-27T00:00:00+05:30",
+    "expireDateISO": "2027-02-01T23:59:00+05:30",
+    "buildingId": "bldg-cse",
+    "isDemoData": true
+  },
+  {
+    "id": "ann-demo-expired",
+    "title": "Archive: Autumn Semester Exam Seating Notice",
+    "summary": "Previous semester seating arrangement notice (Expired Demo Notice).",
+    "category": "academic",
+    "priority": "general",
+    "publishedAt": "Dec 10, 2026",
+    "publishDateISO": "2026-12-01T00:00:00+05:30",
+    "expireDateISO": "2026-12-20T23:59:00+05:30",
+    "buildingId": "bldg-admin",
+    "isDemoData": true
+  }
+]

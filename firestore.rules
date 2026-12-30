@@ -1,0 +1,497 @@
+rules_version = '2';
+
+// ===============================================================
+// AIET Smart Campus Navigation System - Firestore Security Rules
+// ===============================================================
+//
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: buildings/{buildingId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - name: string (required, 1..120)
+//   - shortName: string (required, 1..40)
+//   - code: string (required, 1..20)
+//   - category: string (required, enum: gate|academic|admin|lab|library|auditorium|dining|hostel|sports)
+//   - description: string (required, 0..2000)
+//   - coordinates: map { lat: number (-90..90), lng: number (-180..180) } (required)
+//   - floorsCount: int (required, 1..50)
+//   - hasIndoorMap: bool (required)
+//   - entryNodeId: string (required, 1..128)
+//   - accessibleEntry: bool (required)
+//   - openHours: string (required, 1..100)
+//   - tags: list (required, max 25 items)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: floors/{floorId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - buildingId: string (required, 1..128)
+//   - floorNumber: int (required, -5..50)
+//   - label: string (required, 1..80)
+//   - viewBox: string (required, 1..64)
+//   - outlinePath: string (required, 1..4000)
+//   - features: list (required, max 100 items)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: rooms/{roomId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - name: string (required, 1..120)
+//   - code: string (required, 1..32)
+//   - buildingId: string (required, 1..128)
+//   - floorId: string (required, 1..128)
+//   - floorNumber: int (required, -5..50)
+//   - category: string (required, enum: department|lab|classroom|office|library|auditorium|restroom|facility)
+//   - department: string (optional, 1..120)
+//   - capacity: int (optional, 0..5000)
+//   - description: string (required, 0..2000)
+//   - navNodeId: string (required, 1..128)
+//   - accessible: bool (required)
+//   - svgRect: map { x: number, y: number, width: number, height: number } (required)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: navNodes/{nodeId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - label: string (required, 1..120)
+//   - type: string (required, enum: outdoor_path|building_entry|corridor|room|stairs|ramp|elevator|qr_anchor)
+//   - environment: string (required, enum: outdoor|indoor)
+//   - buildingId: string (optional, 1..128)
+//   - floorId: string (optional, 1..128)
+//   - lat: number (optional, -90..90)
+//   - lng: number (optional, -180..180)
+//   - svgX: number (optional, 0..10000)
+//   - svgY: number (optional, 0..10000)
+//   - accessible: bool (required)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: navEdges/{edgeId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - from: string (required, 1..128, != to)
+//   - to: string (required, 1..128, != from)
+//   - distanceMeters: number (required, > 0 && <= 10000)
+//   - accessible: bool (required)
+//   - kind: string (required, enum: walkway|corridor|stairs|ramp|elevator|entrance)
+//   - bidirectional: bool (required)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: qrAnchors/{anchorId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - code: string (required, 1..64)
+//   - title: string (required, 1..120)
+//   - locationDescription: string (required, 1..500)
+//   - environment: string (required, enum: outdoor|indoor)
+//   - buildingId: string (required, 1..128)
+//   - floorId: string (optional, 1..128)
+//   - navNodeId: string (required, 1..128)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: events/{eventId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - title: string (required, 1..160)
+//   - organizer: string (required, 1..120)
+//   - category: string (required, enum: technical|cultural|academic|sports|workshop)
+//   - startISO: string (required, 1..64)
+//   - endISO: string (required, 1..64)
+//   - dateLabel: string (required, 1..64)
+//   - timeLabel: string (required, 1..64)
+//   - buildingId: string (required, 1..128)
+//   - roomId: string (optional, 1..128)
+//   - venueName: string (required, 1..120)
+//   - description: string (required, 0..3000)
+//   - isFeatured: bool (optional)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: announcements/{announcementId}
+// Fields:
+//   - id: string (optional, 1..128)
+//   - title: string (required, 1..160)
+//   - summary: string (required, 1..2000)
+//   - category: string (required, enum: general|academic|event|closure)
+//   - priority: string (required, enum: urgent|important|general)
+//   - publishedAt: string (required, 1..64)
+//   - publishDateISO: string (required, 1..64)
+//   - expireDateISO: string (required, 1..64)
+//   - buildingId: string (optional, 1..128)
+//   - closureEdgeIds: list (optional, max 50 items)
+//   - isDemoData: bool (optional)
+//   - createdAt: timestamp | string (optional, immutable if set)
+//   - updatedAt: timestamp | string (optional)
+//
+// Collection: admins/{uid}
+//   - Read-only for the matching authenticated user (uid == request.auth.uid).
+//   - Writes completely disabled (managed via Firebase Console / Admin SDK).
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || isValidString(data[field], minLen, maxLen);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalTimestampOrIso(data, field) {
+      return !(field in data) ||
+        data[field] is timestamp ||
+        isValidString(data[field], 1, 64);
+    }
+
+    function isCreatedAtUnchanged() {
+      return !('createdAt' in resource.data) ||
+        ('createdAt' in request.resource.data &&
+         request.resource.data.createdAt == resource.data.createdAt);
+    }
+
+    function isValidLatLng(coords) {
+      return coords is map &&
+        coords.keys().hasAll(['lat', 'lng']) &&
+        coords.keys().hasOnly(['lat', 'lng']) &&
+        coords.lat is number && coords.lat >= -90 && coords.lat <= 90 &&
+        coords.lng is number && coords.lng >= -180 && coords.lng <= 180;
+    }
+
+    function isValidSvgRect(rect) {
+      return rect is map &&
+        rect.keys().hasAll(['x', 'y', 'width', 'height']) &&
+        rect.keys().hasOnly(['x', 'y', 'width', 'height']) &&
+        rect.x is number && rect.x >= 0 && rect.x <= 10000 &&
+        rect.y is number && rect.y >= 0 && rect.y <= 10000 &&
+        rect.width is number && rect.width > 0 && rect.width <= 10000 &&
+        rect.height is number && rect.height > 0 && rect.height <= 10000;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidBuilding(data) {
+      return data.keys().hasAll([
+          'name', 'shortName', 'code', 'category', 'description',
+          'coordinates', 'floorsCount', 'hasIndoorMap', 'entryNodeId',
+          'accessibleEntry', 'openHours', 'tags'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'shortName', 'code', 'category', 'description',
+          'coordinates', 'floorsCount', 'hasIndoorMap', 'entryNodeId',
+          'accessibleEntry', 'openHours', 'tags',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.shortName, 1, 40) &&
+        isValidString(data.code, 1, 20) &&
+        data.category in [
+          'gate', 'academic', 'admin', 'lab', 'library',
+          'auditorium', 'dining', 'hostel', 'sports'
+        ] &&
+        isValidString(data.description, 0, 2000) &&
+        isValidLatLng(data.coordinates) &&
+        data.floorsCount is int && data.floorsCount >= 1 && data.floorsCount <= 50 &&
+        data.hasIndoorMap is bool &&
+        isValidString(data.entryNodeId, 1, 128) &&
+        data.accessibleEntry is bool &&
+        isValidString(data.openHours, 1, 100) &&
+        data.tags is list && data.tags.size() <= 25 &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidFloor(data) {
+      return data.keys().hasAll([
+          'buildingId', 'floorNumber', 'label', 'viewBox', 'outlinePath', 'features'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'buildingId', 'floorNumber', 'label', 'viewBox', 'outlinePath', 'features',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.buildingId, 1, 128) &&
+        data.floorNumber is int && data.floorNumber >= -5 && data.floorNumber <= 50 &&
+        isValidString(data.label, 1, 80) &&
+        isValidString(data.viewBox, 1, 64) &&
+        isValidString(data.outlinePath, 1, 4000) &&
+        data.features is list && data.features.size() <= 100 &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidRoom(data) {
+      return data.keys().hasAll([
+          'name', 'code', 'buildingId', 'floorId', 'floorNumber',
+          'category', 'description', 'navNodeId', 'accessible', 'svgRect'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'code', 'buildingId', 'floorId', 'floorNumber',
+          'category', 'department', 'capacity', 'description', 'navNodeId',
+          'accessible', 'svgRect', 'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.name, 1, 120) &&
+        isValidString(data.code, 1, 32) &&
+        isValidString(data.buildingId, 1, 128) &&
+        isValidString(data.floorId, 1, 128) &&
+        data.floorNumber is int && data.floorNumber >= -5 && data.floorNumber <= 50 &&
+        data.category in [
+          'department', 'lab', 'classroom', 'office',
+          'library', 'auditorium', 'restroom', 'facility'
+        ] &&
+        isValidOptionalString(data, 'department', 1, 120) &&
+        (!('capacity' in data) || (data.capacity is int && data.capacity >= 0 && data.capacity <= 5000)) &&
+        isValidString(data.description, 0, 2000) &&
+        isValidString(data.navNodeId, 1, 128) &&
+        data.accessible is bool &&
+        isValidSvgRect(data.svgRect) &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidNavNode(data) {
+      return data.keys().hasAll(['label', 'type', 'environment', 'accessible']) &&
+        data.keys().hasOnly([
+          'id', 'label', 'type', 'environment', 'buildingId', 'floorId',
+          'lat', 'lng', 'svgX', 'svgY', 'accessible',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.label, 1, 120) &&
+        data.type in [
+          'outdoor_path', 'building_entry', 'corridor', 'room',
+          'stairs', 'ramp', 'elevator', 'qr_anchor'
+        ] &&
+        data.environment in ['outdoor', 'indoor'] &&
+        isValidOptionalString(data, 'buildingId', 1, 128) &&
+        isValidOptionalString(data, 'floorId', 1, 128) &&
+        (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90)) &&
+        (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180)) &&
+        (!('svgX' in data) || (data.svgX is number && data.svgX >= 0 && data.svgX <= 10000)) &&
+        (!('svgY' in data) || (data.svgY is number && data.svgY >= 0 && data.svgY <= 10000)) &&
+        data.accessible is bool &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidNavEdge(data) {
+      return data.keys().hasAll([
+          'from', 'to', 'distanceMeters', 'accessible', 'kind', 'bidirectional'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'from', 'to', 'distanceMeters', 'accessible', 'kind',
+          'bidirectional', 'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.from, 1, 128) &&
+        isValidString(data.to, 1, 128) &&
+        data.from != data.to &&
+        data.distanceMeters is number && data.distanceMeters > 0 && data.distanceMeters <= 10000 &&
+        data.accessible is bool &&
+        data.kind in ['walkway', 'corridor', 'stairs', 'ramp', 'elevator', 'entrance'] &&
+        data.bidirectional is bool &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidQrAnchor(data) {
+      return data.keys().hasAll([
+          'code', 'title', 'locationDescription', 'environment', 'buildingId', 'navNodeId'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'code', 'title', 'locationDescription', 'environment',
+          'buildingId', 'floorId', 'navNodeId',
+          'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.code, 1, 64) &&
+        isValidString(data.title, 1, 120) &&
+        isValidString(data.locationDescription, 1, 500) &&
+        data.environment in ['outdoor', 'indoor'] &&
+        isValidString(data.buildingId, 1, 128) &&
+        isValidOptionalString(data, 'floorId', 1, 128) &&
+        isValidString(data.navNodeId, 1, 128) &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll([
+          'title', 'organizer', 'category', 'startISO', 'endISO',
+          'dateLabel', 'timeLabel', 'buildingId', 'venueName', 'description'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'organizer', 'category', 'startISO', 'endISO',
+          'dateLabel', 'timeLabel', 'buildingId', 'roomId', 'venueName',
+          'description', 'isFeatured', 'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.title, 1, 160) &&
+        isValidString(data.organizer, 1, 120) &&
+        data.category in ['technical', 'cultural', 'academic', 'sports', 'workshop'] &&
+        isValidString(data.startISO, 1, 64) &&
+        isValidString(data.endISO, 1, 64) &&
+        isValidString(data.dateLabel, 1, 64) &&
+        isValidString(data.timeLabel, 1, 64) &&
+        isValidString(data.buildingId, 1, 128) &&
+        isValidOptionalString(data, 'roomId', 1, 128) &&
+        isValidString(data.venueName, 1, 120) &&
+        isValidString(data.description, 0, 3000) &&
+        isValidOptionalBool(data, 'isFeatured') &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll([
+          'title', 'summary', 'category', 'priority',
+          'publishedAt', 'publishDateISO', 'expireDateISO'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'summary', 'category', 'priority',
+          'publishedAt', 'publishDateISO', 'expireDateISO',
+          'buildingId', 'closureEdgeIds', 'isDemoData', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidOptionalString(data, 'id', 1, 128) &&
+        isValidString(data.title, 1, 160) &&
+        isValidString(data.summary, 1, 2000) &&
+        data.category in ['general', 'academic', 'event', 'closure'] &&
+        data.priority in ['urgent', 'important', 'general'] &&
+        isValidString(data.publishedAt, 1, 64) &&
+        isValidString(data.publishDateISO, 1, 64) &&
+        isValidString(data.expireDateISO, 1, 64) &&
+        isValidOptionalString(data, 'buildingId', 1, 128) &&
+        (!('closureEdgeIds' in data) || (data.closureEdgeIds is list && data.closureEdgeIds.size() <= 50)) &&
+        isValidOptionalBool(data, 'isDemoData') &&
+        isValidOptionalTimestampOrIso(data, 'createdAt') &&
+        isValidOptionalTimestampOrIso(data, 'updatedAt');
+    }
+
+    // ===============================================================
+    // Public Campus Navigation Collections (Public Read, Admin Write)
+    // ===============================================================
+
+    match /buildings/{buildingId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidBuilding(request.resource.data);
+      allow update: if isAdmin() && isValidBuilding(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /floors/{floorId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidFloor(request.resource.data);
+      allow update: if isAdmin() && isValidFloor(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /rooms/{roomId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidRoom(request.resource.data);
+      allow update: if isAdmin() && isValidRoom(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /navNodes/{nodeId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidNavNode(request.resource.data);
+      allow update: if isAdmin() && isValidNavNode(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /navEdges/{edgeId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidNavEdge(request.resource.data);
+      allow update: if isAdmin() && isValidNavEdge(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /qrAnchors/{anchorId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidQrAnchor(request.resource.data);
+      allow update: if isAdmin() && isValidQrAnchor(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidEvent(request.resource.data);
+      allow update: if isAdmin() && isValidEvent(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow create: if isAdmin() && isValidAnnouncement(request.resource.data);
+      allow update: if isAdmin() && isValidAnnouncement(request.resource.data) && isCreatedAtUnchanged();
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Admin Allowlist (Self-Read Only, Managed via Console/Admin SDK)
+    // ===============================================================
+
+    match /admins/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    // ===============================================================
+    // Default Deny
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "floor-admin-g",
+    "buildingId": "bldg-admin",
+    "floorNumber": 0,
+    "label": "Ground Floor",
+    "viewBox": "0 0 600 360",
+    "outlinePath": "M 30 30 H 570 V 330 H 30 Z",
+    "features": [
+      { "id": "adm-corr-main", "type": "corridor", "label": "Central Foyer & Corridor", "x": 180, "y": 145, "width": 240, "height": 70 },
+      { "id": "adm-entry", "type": "entrance", "label": "Main Entrance", "x": 265, "y": 300, "width": 70, "height": 30 },
+      { "id": "adm-ramp", "type": "ramp", "label": "Accessible Ramp", "x": 190, "y": 292, "width": 60, "height": 38 },
+      { "id": "adm-stairs", "type": "stairs", "label": "Staircase A", "x": 460, "y": 145, "width": 80, "height": 70 }
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "floor-cse-g",
+    "buildingId": "bldg-cse",
+    "floorNumber": 0,
+    "label": "Ground Floor",
+    "viewBox": "0 0 600 360",
+    "outlinePath": "M 30 30 H 570 V 330 H 30 Z",
+    "features": [
+      { "id": "cse-g-corr", "type": "corridor", "label": "Ground Corridor", "x": 50, "y": 150, "width": 500, "height": 60 },
+      { "id": "cse-g-entry", "type": "entrance", "label": "CSE Main Entrance", "x": 260, "y": 300, "width": 80, "height": 30 },
+      { "id": "cse-g-stairs", "type": "stairs", "label": "Central Stairs", "x": 260, "y": 50, "width": 80, "height": 70 },
+      { "id": "cse-g-elev", "type": "elevator", "label": "Accessible Lift", "x": 470, "y": 50, "width": 70, "height": 70 }
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "floor-cse-1",
+    "buildingId": "bldg-cse",
+    "floorNumber": 1,
+    "label": "First Floor",
+    "viewBox": "0 0 600 360",
+    "outlinePath": "M 30 30 H 570 V 330 H 30 Z",
+    "features": [
+      { "id": "cse-1-corr", "type": "corridor", "label": "First Floor Corridor", "x": 50, "y": 150, "width": 500, "height": 60 },
+      { "id": "cse-1-stairs", "type": "stairs", "label": "Central Stairs", "x": 260, "y": 50, "width": 80, "height": 70 },
+      { "id": "cse-1-elev", "type": "elevator", "label": "Accessible Lift", "x": 470, "y": 50, "width": 70, "height": 70 }
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "floor-ios-g",
+    "buildingId": "bldg-ios-lab",
+    "floorNumber": 0,
+    "label": "Lab Floor",
+    "viewBox": "0 0 600 360",
+    "outlinePath": "M 40 40 H 560 V 320 H 40 Z",
+    "features": [
+      { "id": "ios-corr", "type": "corridor", "label": "Innovation Gallery", "x": 60, "y": 220, "width": 480, "height": 55 },
+      { "id": "ios-entry", "type": "entrance", "label": "Accessible Glass Entry", "x": 260, "y": 290, "width": 80, "height": 30 }
+    ],
+    "isDemoData": true
+  },
+  {
+    "id": "floor-lib-g",
+    "buildingId": "bldg-library",
+    "floorNumber": 0,
+    "label": "Ground Floor",
+    "viewBox": "0 0 600 360",
+    "outlinePath": "M 30 30 H 570 V 330 H 30 Z",
+    "features": [
+      { "id": "lib-corr", "type": "corridor", "label": "Reading Atrium", "x": 190, "y": 140, "width": 220, "height": 90 },
+      { "id": "lib-entry", "type": "entrance", "label": "Library Turnstile", "x": 260, "y": 300, "width": 80, "height": 30 }
+    ],
+    "isDemoData": true
+  }
+]

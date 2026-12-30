@@ -1,0 +1,66 @@
+[
+  {
+    "id": "qr-main-gate",
+    "code": "AIET-QR-GATE-01",
+    "title": "Main Gate Welcome Kiosk",
+    "locationDescription": "Shobhavana Campus Main Entrance Arch",
+    "environment": "outdoor",
+    "buildingId": "bldg-main-gate",
+    "navNodeId": "node-main-gate",
+    "isDemoData": true
+  },
+  {
+    "id": "qr-admin-foyer",
+    "code": "AIET-QR-ADM-01",
+    "title": "Admin Block Central Foyer",
+    "locationDescription": "Ground Floor Reception Pillar",
+    "environment": "indoor",
+    "buildingId": "bldg-admin",
+    "floorId": "floor-admin-g",
+    "navNodeId": "node-adm-foyer",
+    "isDemoData": true
+  },
+  {
+    "id": "qr-cse-ground",
+    "code": "AIET-QR-CSE-G1",
+    "title": "CSE Department Ground Lobby",
+    "locationDescription": "Outside CSE HOD Cabin & Seminar Hall",
+    "environment": "indoor",
+    "buildingId": "bldg-cse",
+    "floorId": "floor-cse-g",
+    "navNodeId": "node-cse-g-corr",
+    "isDemoData": true
+  },
+  {
+    "id": "qr-ios-lab",
+    "code": "AIET-QR-IOS-01",
+    "title": "Apple iOS Lab Entrance",
+    "locationDescription": "Innovation Gallery Glass Door",
+    "environment": "indoor",
+    "buildingId": "bldg-ios-lab",
+    "floorId": "floor-ios-g",
+    "navNodeId": "node-ios-corr",
+    "isDemoData": true
+  },
+  {
+    "id": "qr-library",
+    "code": "AIET-QR-LIB-01",
+    "title": "Central Library Check-in",
+    "locationDescription": "Atrium Circulation Counter",
+    "environment": "indoor",
+    "buildingId": "bldg-library",
+    "floorId": "floor-lib-g",
+    "navNodeId": "node-lib-atrium",
+    "isDemoData": true
+  },
+  {
+    "id": "qr-auditorium",
+    "code": "AIET-QR-AUD-01",
+    "title": "Main Auditorium North Foyer",
+    "locationDescription": "Auditorium Main Steps & Ramp",
+    "environment": "outdoor",
+    "buildingId": "bldg-auditorium",
+    "navNodeId": "node-aud-entry",
+    "isDemoData": true
+  }
+]
